@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İnformasiya Texnologiyaları Klubu</title>
+  <link rel="icon" href="images/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="watermark" aria-hidden="true"></div>
+  <div id="hissecikler" class="particles" aria-hidden="true"></div>
+
+  <!-- ===== GİRİŞ EKRANI (kod olmadan sayt görünmür) ===== -->
+  <div id="giris-ekran" class="login" hidden>
+    <div class="login-box">
+      <img src="images/logo.png" alt="İT Klubu" class="login-logo">
+      <h1>Xoş gəldin! 👋</h1>
+      <p>Sayta daxil olmaq üçün klubun sənə verdiyi şəxsi kodu yaz.</p>
+      <form id="giris-form">
+        <input id="giris-kod" class="input login-input" placeholder="məs. AYS-7K2QM9X" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <label class="remember"><input type="checkbox" id="yadda-saxla"> Məni bu cihazda yadda saxla</label>
+        <button class="btn" type="submit">Daxil ol →</button>
+      </form>
+      <p class="note login-hint">🔒 Ortaq və ya universitet kompüterindəsənsə, "yadda saxla"nı seçmə və işin bitəndə "Çıxış" et.</p>
+      <p id="giris-msg" class="msg"></p>
+      <p id="demo-ipucu" class="note login-hint" hidden>👀 Nümunə rejimi: <b>AYS-DEMO1</b> (Aysel), <b>MUR-DEMO2</b> (Murad) və ya <b>QNQ-DEMO0</b> (qonaq) yaz.</p>
+      <p class="note login-hint">Kodun yoxdursa, klub rəhbərinə müraciət et.</p>
+    </div>
+  </div>
+
+  <!-- ===== MENYU ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#ana" class="brand">
+        <img src="images/logo-icon.png" class="brand-logo" alt="">
+        <span id="nav-ad" class="brand-name">İT Klubu</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" aria-label="Menyu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#ana" data-sehife="ana">🏠 Ana səhifə</a>
+        <a href="#liderlik" data-sehife="liderlik">📊 Liderlik</a>
+        <a href="#layiheler" data-sehife="layiheler">🚀 Layihələr</a>
+        <a href="#qalereya" data-sehife="qalereya">📸 Qalereya</a>
+        <span class="nav-user"><span id="salam"></span><button id="cixis-btn" class="nav-out" title="Çıxış">Çıxış</button></span>
+      </nav>
+    </div>
+    <div id="girlyanda" class="garland" aria-hidden="true"></div>
+  </header>
+
+  <!-- ===== BAYRAM ZOLAĞI ===== -->
+  <div id="bayram" class="holiday-banner" hidden></div>
+
+  <main id="sehifeler">
+
+    <!-- ================= ANA SƏHİFƏ ================= -->
+    <div class="view" id="v-ana">
+      <section class="hero">
+        <div id="asmalar" class="hangers" aria-hidden="true"></div>
+        <div id="bayram-kunc" class="holiday-corner" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <img src="images/logo.png" class="hero-logo" alt="İT Klubu loqosu">
+          <h1 id="hero-ad"></h1>
+          <p id="hero-shuar" class="hero-shuar"></p>
+          <p id="hero-haqqinda" class="hero-text"></p>
+          <div id="statistika" class="hero-stats"></div>
+          <div class="hero-buttons">
+            <a href="#liderlik" class="btn">Liderlik cədvəli →</a>
+            <a href="#layiheler" class="btn btn-ghost">Layihələrimiz</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container home-grid">
+        <div class="home-main">
+          <!-- Gündəlik -->
+          <section class="block">
+            <h2 class="section-title">📅 Gündəlik mövzu və suallar</h2>
+            <div id="bugun"></div>
+          </section>
+
+          <!-- Top 5 -->
+          <section class="block">
+            <h2 class="section-title">🏆 İlin liderləri</h2>
+            <div id="mukafat" class="award-note"></div>
+            <div class="my-place-slot" hidden></div>
+            <div id="podium" class="podium"></div>
+            <div id="top45" class="top45"></div>
+            <p class="center"><a href="#liderlik" class="more-link">Bütün cədvələ bax →</a></p>
+          </section>
+        </div>
+
+        <!-- Qeyd lövhəsi (yan tərəfdə) -->
+        <aside class="home-side">
+          <div class="notes deco">
+            <div class="notes-head">
+              <h2>📝 Günün qeydləri</h2>
+              <small>Qeydlər gecə 00:00-da silinir</small>
+            </div>
+            <form id="qeyd-form" class="note-form">
+              <small id="qeyd-kim" class="note"></small>
+              <textarea id="qeyd-metn" class="input" maxlength="200" rows="3" placeholder="Nə demək istəyirsən?" required></textarea>
+              <div class="note-form-foot">
+                <small id="qeyd-say">0/200</small>
+                <button class="btn btn-sm" type="submit">Paylaş</button>
+              </div>
+              <p id="qeyd-msg" class="msg"></p>
+            </form>
+            <div id="qeydler" class="note-list"><p class="note">Yüklənir...</p></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Dəyərlər -->
+      <section class="section values-section">
+        <div class="container values">
+          <div class="value deco"><span>🚀</span><h3>İnkişaf</h3><p>Hər gün bir addım irəli: yeni bilik, yeni bacarıq.</p></div>
+          <div class="value deco"><span>💡</span><h3>Yaradıcılıq</h3><p>Fikirlərimizi koda, kodumuzu real layihələrə çeviririk.</p></div>
+          <div class="value deco"><span>🤝</span><h3>Məsuliyyət</h3><p>Söz veririk, vaxtında və keyfiyyətlə yerinə yetiririk.</p></div>
+          <div class="value deco"><span>📈</span><h3>Birlikdə yüksəliş</h3><p>Bir-birimizə kömək edərək hamımız böyüyürük.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= LİDERLİK ================= -->
+    <div class="view" id="v-liderlik">
+      <section class="section">
+        <div class="container">
+          <h2 class="page-title">📊 Liderlik cədvəli</h2>
+          <div class="rules">
+            <div class="rule deco"><b>+<span data-xal="istirak"></span></b> Gündəlik layihədə iştirak</div>
+            <div class="rule deco"><b>+<span data-xal="birinci"></span></b> Gündəlik layihədə 1-ci yer</div>
+            <div class="rule deco"><b>+<span data-xal="paylasim"></span></b> Gündəlik paylaşım</div>
+            <div class="rule deco"><b>+<span data-xal="canli"></span></b> Canlı layihədə iştirak</div>
+          </div>
+          <div class="my-place-slot" hidden></div>
+          <div class="search-box">
+            <label for="axtar">Öz yerini tap:</label>
+            <input type="text" id="axtar" placeholder="Adını yaz...">
+          </div>
+          <div id="axtaris-netice" class="search-result"></div>
+          <div class="table-wrap deco">
+            <table class="leaderboard">
+              <thead>
+                <tr>
+                  <th>Yer</th><th>Ad</th><th>Qrup</th>
+                  <th class="num">İştirak</th><th class="num">1-ci yer</th>
+                  <th class="num">Paylaşım</th><th class="num">Canlı</th><th class="num">Xal</th>
+                </tr>
+              </thead>
+              <tbody id="cedvel"><tr><td colspan="8" class="loading">Yüklənir...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= LAYİHƏLƏR ================= -->
+    <div class="view" id="v-layiheler">
+      <section class="section">
+        <div class="container">
+          <h2 class="page-title">🚀 Layihələr</h2>
+          <div class="switch">
+            <button class="switch-btn active" data-nov="onlayn">💻 Onlayn</button>
+            <button class="switch-btn" data-nov="canli">🎤 Canlı</button>
+          </div>
+          <div id="layihe-list" class="projects"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= QALEREYA ================= -->
+    <div class="view" id="v-qalereya">
+      <section class="section">
+        <div class="container">
+          <h2 class="page-title">📸 Qalereya</h2>
+          <div id="albomlar" class="albums"></div>
+          <div id="albom" hidden>
+            <button id="albom-geri" class="btn btn-ghost btn-sm">← Bütün bölmələr</button>
+            <h3 id="albom-ad" class="album-title"></h3>
+            <p id="albom-tesvir" class="album-desc"></p>
+            <div id="albom-sekiller" class="gallery"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ALT HİSSƏ ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="images/logo-icon.png" class="footer-logo" alt="">
+      <p id="footer-text"></p>
+      <p><a id="footer-insta" target="_blank" rel="noopener">📷 Instagram</a><span id="admin-link" hidden> · <a href="admin.html">Admin</a></span></p>
+    </div>
+  </footer>
+
+  <!-- Layihə pəncərəsi -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box deco">
+      <button class="modal-close" id="modal-bagla" aria-label="Bağla">×</button>
+      <div id="modal-icerik"></div>
+    </div>
+  </div>
+
+  <!-- Şəkil pəncərəsi -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-btn lb-close" id="lb-bagla" aria-label="Bağla">×</button>
+    <button class="lb-btn lb-prev" id="lb-evvel" aria-label="Əvvəlki">‹</button>
+    <img id="lightbox-img" alt="">
+    <button class="lb-btn lb-next" id="lb-sonra" aria-label="Növbəti">›</button>
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="bayram.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

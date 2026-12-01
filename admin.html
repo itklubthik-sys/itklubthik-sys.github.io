@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin — İT Klubu</title>
+  <link rel="icon" href="images/logo-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="watermark" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-icon.png" class="brand-logo" alt="">
+        <span>Admin paneli</span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Sayta qayıt</a>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+
+    <div id="qosulmayib" class="panel" hidden>
+      <h2>⚙️ Google Cədvəl hələ qoşulmayıb</h2>
+      <p>data.js faylında <b>API_URL</b> boşdur. TELIMAT.txt faylındakı addımları edib Google Apps Script linkini ora yapışdır.</p>
+      <p style="margin-top:12px"><button id="demo-btn" class="btn">👀 Nümunə rejimində bax</button></p>
+      <p class="note" style="margin-top:6px">Nümunə rejimində bütün düymələr işləyir. Dəyişikliklər yalnız bu brauzerdə saxlanılır və saytın önizləməsində də görünür. Tələbə kodlarını burada görə bilərsən.</p>
+    </div>
+    <div id="demo-zolaq" class="award-note" hidden>👀 Nümunə rejimi — dəyişikliklər yalnız bu brauzerdə saxlanılır
+      <button id="demo-sifirla" class="btn btn-ghost btn-sm" style="margin-left:8px">🔄 Sıfırla</button></div>
+
+    <div id="giris" class="panel" hidden>
+      <h2>🔒 Admin girişi</h2>
+      <form id="giris-form" class="row">
+        <input id="parol" class="input" type="password" placeholder="Parol" autocomplete="current-password" required>
+        <button class="btn" type="submit">Daxil ol</button>
+      </form>
+      <p id="giris-msg" class="msg"></p>
+    </div>
+
+    <div id="panel" hidden>
+      <div class="admin-top">
+        <h1 style="font-size:1.4rem">👋 Xoş gəldin!</h1>
+        <button id="cixis" class="btn btn-ghost btn-sm">Çıxış</button>
+      </div>
+
+      <nav class="tabbar" id="tabbar">
+        <button data-tab="xallar" class="active">✅ Xallar</button>
+        <button data-tab="layiheler">🚀 Layihələr</button>
+        <button data-tab="qalereya">📸 Qalereya</button>
+        <button data-tab="gundelik">📅 Gündəlik</button>
+        <button data-tab="qeydler">📝 Qeydlər</button>
+        <button data-tab="statistika">📈 Statistika</button>
+        <button data-tab="qonaqlar">🔑 Qonaqlar</button>
+      </nav>
+
+      <!-- ===== XALLAR ===== -->
+      <section data-panel="xallar">
+        <div class="panel">
+          <h2>➕ Yeni tələbə</h2>
+          <form id="elave-form" class="row">
+            <input id="yeni-ad" class="input" placeholder="Ad Soyad" required style="flex:2">
+            <input id="yeni-qrup" class="input" placeholder="Qrup (məs. 10A)" required>
+            <button class="btn" type="submit">Əlavə et</button>
+          </form>
+          <p id="elave-msg" class="msg"></p>
+        </div>
+        <div class="panel">
+          <div class="admin-top" style="margin-bottom:6px">
+            <h2 style="margin:0">✅ Xal qeyd et</h2>
+            <button id="geri-al" class="btn btn-ghost btn-sm">↩ Son xalı geri al</button>
+          </div>
+          <p class="note" style="margin-bottom:12px">Tələbənin adına toxun, sonra meyarı seç.</p>
+          <div class="row" style="margin-bottom:14px">
+            <input id="admin-axtar" class="input" placeholder="🔍 Ada görə axtar..." style="flex:2">
+            <select id="qrup-filter" class="input"></select>
+          </div>
+          <div id="siyahi"><p class="note">Yüklənir...</p></div>
+        </div>
+      </section>
+
+      <!-- ===== LAYİHƏLƏR ===== -->
+      <section data-panel="layiheler" hidden>
+        <div class="panel">
+          <h2 id="layihe-form-basliq">➕ Yeni layihə</h2>
+          <form id="layihe-form" class="form-grid">
+            <input type="hidden" id="l-id">
+            <label>Növ
+              <select id="l-nov" class="input"><option value="onlayn">💻 Onlayn</option><option value="canli">🎤 Canlı</option></select>
+            </label>
+            <label>Tarix <input id="l-tarix" type="date" class="input" required></label>
+            <label>Başlama saatı <input id="l-bas" type="time" class="input" required></label>
+            <label>Bitmə saatı <input id="l-son" type="time" class="input" required></label>
+            <label class="full">Layihənin adı <input id="l-ad" class="input" maxlength="120" required></label>
+            <label class="full">Qısa təsvir (kartda görünür) <input id="l-qisa" class="input" maxlength="300"></label>
+            <label class="full">Ətraflı məlumat (layihəyə klikləyəndə açılır)
+              <textarea id="l-etrafli" class="input" rows="7" placeholder="Bura istədiyin mətni yapışdıra bilərsən. Linklər avtomatik kliklənən olacaq."></textarea>
+            </label>
+            <div class="full row">
+              <button class="btn" type="submit">💾 Yadda saxla</button>
+              <button class="btn btn-ghost" type="button" id="l-legv" hidden>Ləğv et</button>
+            </div>
+          </form>
+          <p class="note" style="margin-top:8px">Status avtomatikdir: başlamazdan əvvəl <b>Gözlənilir</b>, vaxtı gələndə <b>Davam edir</b>, bitəndən sonra <b>Bitib</b>.</p>
+          <p id="l-msg" class="msg"></p>
+        </div>
+        <div class="panel"><h2>📋 Bütün layihələr</h2><div id="l-siyahi"></div></div>
+      </section>
+
+      <!-- ===== QALEREYA ===== -->
+      <section data-panel="qalereya" hidden>
+        <div class="panel">
+          <h2>➕ Yeni bölmə</h2>
+          <form id="albom-form" class="form-grid">
+            <label class="full">Bölmənin adı <input id="a-ad" class="input" maxlength="80" required placeholder="məs. Hakaton 2026"></label>
+            <label class="full">Qısa izah <textarea id="a-tesvir" class="input" rows="2" maxlength="500"></textarea></label>
+            <div class="full"><button class="btn" type="submit">Bölmə yarat</button></div>
+          </form>
+          <p id="a-msg" class="msg"></p>
+        </div>
+        <div id="a-siyahi"></div>
+      </section>
+
+      <!-- ===== GÜNDƏLİK ===== -->
+      <section data-panel="gundelik" hidden>
+        <div class="panel">
+          <h2 id="g-form-basliq">➕ Yeni gündəlik mövzu</h2>
+          <form id="g-form" class="form-grid">
+            <input type="hidden" id="g-id">
+            <label>Tarix <input id="g-tarix" type="date" class="input" required></label>
+            <label>Mövzu <input id="g-movzu" class="input" maxlength="150" required></label>
+            <label class="full">Qısa izah <textarea id="g-tesvir" class="input" rows="2" maxlength="1000"></textarea></label>
+            <div class="full">
+              <b style="font-size:.9rem;color:var(--muted)">Suallar və cavablar</b>
+              <div id="g-suallar" style="margin-top:6px"></div>
+              <button type="button" id="g-sual-elave" class="btn btn-ghost btn-sm">+ Sual əlavə et</button>
+            </div>
+            <div class="full row">
+              <button class="btn" type="submit">💾 Yadda saxla</button>
+              <button class="btn btn-ghost" type="button" id="g-legv" hidden>Ləğv et</button>
+            </div>
+          </form>
+          <p id="g-msg" class="msg"></p>
+        </div>
+        <div class="panel"><h2>📋 Bütün mövzular</h2><div id="g-siyahi"></div></div>
+      </section>
+
+      <!-- ===== QEYDLƏR ===== -->
+      <section data-panel="qeydler" hidden>
+        <div class="panel">
+          <div class="admin-top"><h2 style="margin:0">📝 Bugünkü qeydlər</h2><button id="q-yenile" class="btn btn-ghost btn-sm">🔄 Yenilə</button></div>
+          <p class="note" style="margin-bottom:8px">Uyğun olmayan qeydləri buradan silə bilərsən. Bütün qeydlər gecə 00:00-da avtomatik silinir.</p>
+          <div id="q-siyahi"></div>
+        </div>
+      </section>
+
+      <!-- ===== QONAQ KODLARI ===== -->
+      <section data-panel="qonaqlar" hidden>
+        <div class="panel">
+          <h2>🔑 Qonaq kodları</h2>
+          <p class="note" style="margin-bottom:12px">Müəllim, mentor və ya qonaq üçün giriş kodu yarat. Qonaqlar saytı görür və qeyd yaza bilir, amma liderlik cədvəlində görünmür.</p>
+          <form id="qonaq-form" class="row">
+            <input id="qn-ad" class="input" maxlength="60" placeholder="Qonağın adı" required style="flex:2">
+            <button class="btn" type="submit">Kod yarat</button>
+          </form>
+        </div>
+        <div class="panel"><div id="qn-siyahi"></div></div>
+      </section>
+
+      <!-- ===== STATİSTİKA ===== -->
+      <section data-panel="statistika" hidden>
+        <div class="panel">
+          <h2>📈 Ana səhifədəki rəqəm kartları</h2>
+          <p class="note" style="margin-bottom:12px">"Avtomatik" seçsən, rəqəm özü hesablanır. "Əl ilə" seçsən, rəqəmi özün yazırsan.</p>
+          <div id="s-siyahi"></div>
+          <div class="row" style="margin-top:8px">
+            <button type="button" id="s-elave" class="btn btn-ghost btn-sm">+ Kart əlavə et</button>
+            <button type="button" id="s-saxla" class="btn">💾 Yadda saxla</button>
+          </div>
+          <p id="s-msg" class="msg"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tesdiq" class="modal" hidden>
+    <div class="modal-box" style="max-width:420px">
+      <p id="tesdiq-metn" style="font-weight:600;margin-bottom:16px"></p>
+      <div class="row" style="justify-content:flex-end">
+        <button id="tesdiq-yox" class="btn btn-ghost btn-sm">Ləğv et</button>
+        <button id="tesdiq-he" class="btn btn-danger btn-sm">Bəli, sil</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"><span id="toast-text"></span><button id="toast-geri">Geri al</button></div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
